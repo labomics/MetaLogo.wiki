@@ -36,4 +36,4 @@ In MetaLogo, each item in column and row headers is a bits vector or probabiliti
 
 For multiple sequence logo alignment, MetaLogo uses a [progressive technique](https://en.wikipedia.org/wiki/Multiple_sequence_alignment) first developed by Da-Fei Feng and Doolittle in 1987. MetaLogo first choose the most similar logos and align them with gaps inserted, then find the most similar logo to the aligned logos and align the new logo to the aligned logos, and repeat. More details could be found in MetaLogo source code.
 
-Next: [Python package](https://github.com/labomics/MetaLogo_wiki/wiki/Python-package)
+Next: [Python package](https://github.com/labomics/MetaLogo/wiki/Python-package)

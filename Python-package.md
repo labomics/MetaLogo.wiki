@@ -321,4 +321,4 @@ Meanwhile, you could also pass ax to LogoGroup init function when you create Log
 
 ![subplot](pngs/subplot.PNG) 
 
-Next: [Web Server](https://github.com/labomics/MetaLogo_wiki/wiki/Web-server/)
+Next: [Web Server](https://github.com/labomics/MetaLogo/wiki/Web-server/)

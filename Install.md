@@ -74,5 +74,5 @@ For a production server, you can build a docker container to provide the service
 Docker needs to be installed in the system before run the command. This command will build the Docker image and start a Docker container. You could set a [nginx-proxy](https://github.com/nginx-proxy/nginx-proxy) layer to redirect network requests to MetaLogo container or you can just simply use the MetaLogo docker to receive outside network traffic from your local network.
 
 
-Next: [Alignment](https://github.com/labomics/MetaLogo_wiki/wiki/Alignment)
+Next: [Alignment](https://github.com/labomics/MetaLogo/wiki/Alignment)
 

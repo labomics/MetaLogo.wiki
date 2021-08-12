@@ -8,10 +8,10 @@ MetaLogo provides several beautiful and useful layouts for multiple sequence log
 
 ### Contents of MetaLogo tutorial
 
-[Install](https://github.com/labomics/MetaLogo_wiki/wiki/Install)
+[Install](https://github.com/labomics/MetaLogo/wiki/Install)
 
-[Alignment](https://github.com/labomics/MetaLogo_wiki/wiki/Alignment)
+[Alignment](https://github.com/labomics/MetaLogo/wiki/Alignment)
 
-[Python package](https://github.com/labomics/MetaLogo_wiki/wiki/Python-package)
+[Python package](https://github.com/labomics/MetaLogo/wiki/Python-package)
 
-[Webserver](https://github.com/labomics/MetaLogo_wiki/wiki/Web-server/)
+[Webserver](https://github.com/labomics/MetaLogo/wiki/Web-server/)
