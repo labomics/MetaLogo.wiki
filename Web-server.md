@@ -27,7 +27,11 @@ Note that in each group, sequence lengths should be the same.
 
 Also note that because of small sample correction, make sure each group (grouping by length or other characteristics) contains >= 2 sequences if you choose *Bits* as height algorithm (Default) rather than *Probabilities*. That is to say, if you input only one sequence for one group, remember to change height algorithm to *Probabilities* in the algorithm panel to get a valid sequence logo for that group, or you will get a blank plot for that group.
 
+If you set **Basic analysis** with *Yes*, then MetaLogo will perform basic analysis on your sequences and display the results in the Analysis panel.
+
 **Minimum Length** and **Maximum Length** specify which sequences with certain lengths to be included for making sequence logo.
+
+**Display Range (left)** and **Display Range (right)** specify which region for displaying sequence logos. The range starts from 0 and ends to -1. -1 means the end of sequence, in a Python style. Note that only in global alignment mode, these parameters could be considered.
 
 Users can paste sequences into the textarea or upload a sequence file. Note that for our public MetaLogo webserver, sequence number and file size are limited because of limited computational resources. When user deploy their own MetaLogo server, they can easily adjust these limitations to a acceptable degree.
 
@@ -92,3 +96,25 @@ For **Download Format**, MetaLogo provides *PNG*, *PDF*, *PS*, *EPS* and *SVG* f
 ## Result Panel
 
 In this Panel, MetaLogo displays result figure and download button for user to download their request format of figure.
+
+![result_panel](pngs/result_panel.PNG)
+
+Note that the ticks of y axis are divided into different ranges, then each logo has its own y axis. The label '1.86/0' means 1.86 is the highest bit value for the lower logo and 0 is the origin value of bits for the upper logo.
+
+
+## Analysis Panel
+
+MetaLogo performs basic statistical analysis on your data. Below are Figure 2 from our paper. 
+
+![analysis_panel](pngs/figure2.PNG)
+
+Figure 2 shows the results of sequence logos and statistics from MetaLogo. Figure 2A shows the multiple group sequence logo of all the 463 clonotypes; MetaLogo automatically divided sequences into different groups according to their lengths. It is obvious that the heads and tails of each group show conserved pattern while the middle of them seem more diverse.  These logos are aligned by using an adjusted multiple sequence alignment algorithm and similar positions between adjacent groups are connected by light red bands. It is worth noting that in longer groups, like Len20, Len19 and Len18, several Ys in a row are showed in sequence logos. In addition, there is an obvious GSY motif in the middle of the sequences in Len16 group. Figure 2B shows sequence counts of each group, about 30% of sequences have a length of 16. Figure 2C shows entropies of each position of each group. The higher the entropy, the less convergent the position. Character 'X' indicate the gap. Figure 2D shows entropy distributions of each group. From the entropy perspective, we can see the middle of the sequences are more diverse than both ends, longer sequences have more higher entropies, but Len16 group has an apparent lower median entropy that its adjacent groups. 
+
+To further explore the characteristics of sequences, we selected sequences from Len14, Len15 and Len16 groups with annotated V genes IGHV 3-30, IGHV 3-30-3 and IGHV 3-33, which are the most frequently annotated genes in this dataset. From Figure 2E, it reveals that not all sequence with 16 length have the GSY motif. It is indicated the GSY motif comes from the IGHV 3-30 and IGHV 3-30-3 genes, but more enriched in sequence with 16 length than other lengths. Figure 2F shows the clustering result of groups, groups Len16-V3-30 and Len16-V3-30-3 are clearly clustered together, which clearly shows the specificity of combination of length 16 and annotation IGHV 3-30 (or 3-30-3). 	
+
+According to the results from MetaLogo, we can conclude that sequences with 16-length and IGHV 3-30 (or 3-30-3) IGHV gene annotation have a clear motif GSY in the middle of the sequences and are distinct from sequences from other groups. We checked the published potential antibodies against SARS-CoV-2 and found multiple sequences contain the motif GSY, which is consist with our results but reminds the necessity of in-depth study of this phenomenon, and also indicate the capacity of MetaLogo to discover valuable knowledge among sequences in a convenient way. 
+
+
+
+
+
