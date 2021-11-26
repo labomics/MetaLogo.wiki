@@ -7,11 +7,11 @@ MetaLogo provides stand alone package for user to draw figures in their own comp
 
 When you installed MetaLogo, you can run MetaLogo in your terminal like this:
 
-    $ metalogo --input_file examples/test.fa --output_dir . --output_name test.png
+    $ metalogo --seq_file examples/test.fa --output_dir . --output_name test.png
 
 If you do not want to install MetaLogo as a package in your system, you can also directly run MetaLogo like below:
 
-    $ python -m MetaLogo.entry --input_file examples/test.fa --output_dir . --output_name test.png
+    $ python -m MetaLogo.entry --seq_file examples/test.fa --output_dir . --output_name test.png
 
 Make sure you have install all the requirements and be under MetaLogo project directory.
 
@@ -19,124 +19,161 @@ If the command run successfully, you will get a plot named test.png in your curr
 
 Below are the parameters you can pass into MetaLogo.
 
-    sage: metalogo [-h] [--type {Horizontal,Circle,Radiation,Threed}]
-                   --input_file INPUT_FILE [--input_file_type {fasta,fastq}]
-                   [--sequence_type {auto,dna,rna,aa}] [--task_name TASK_NAME]
-                   [--min_length MIN_LENGTH] [--max_length MAX_LENGTH]
-                   [--group_strategy {length,identifier}]
-                   [--group_order {length,length_reverse,identifier,identifier_reverse}]
-                   [--color_scheme {basic_dna_color,basic_rna_color,basic_aa_color}]
-                   [--color_scheme_json COLOR_SCHEME_JSON]
-                   [--height_algorithm {bits,probabilities}] [--align]
-                   [--padding_align]
-                   [--align_metric {dot_product,js_divergence,cosine,entropy_bhattacharyya}]
-                   [--connect_threshold CONNECT_THRESHOLD]
-                   [--gap_score GAP_SCORE]
-                   [--display_range_left DISPLAY_RANGE_LEFT]
-                   [--display_range_right DISPLAY_RANGE_RIGHT]
-                   [--logo_margin_ratio LOGO_MARGIN_RATIO]
-                   [--column_margin_ratio COLUMN_MARGIN_RATIO]
-                   [--char_margin_ratio CHAR_MARGIN_RATIO] [--hide_version_tag]
-                   [--hide_left_axis] [--hide_right_axis] [--hide_top_axis]
-                   [--hide_bottom_axis] [--hide_x_ticks] [--hide_y_ticks]
-                   [--hide_z_ticks] [--x_label X_LABEL] [--y_label Y_LABEL]
-                   [--z_label Z_LABEL] [--show_group_id] [--show_grid]
-                   [--title_size TITLE_SIZE] [--label_size LABEL_SIZE]
-                   [--tick_size TICK_SIZE] [--group_id_size GROUP_ID_SIZE]
-                   [--figure_size_x FIGURE_SIZE_X]
-                   [--figure_size_y FIGURE_SIZE_Y] [--align_color ALIGN_COLOR]
-                   [--align_alpha ALIGN_ALPHA] [--output_dir OUTPUT_DIR]
-                   [--output_name OUTPUT_NAME] [--analysis] [-v]
-    ptional arguments:
-     -h, --help            show this help message and exit
-     --type {Horizontal,Circle,Radiation,Threed}
-                           Choose the layout type of sequence logo (default:
-                           Horizontal)
-     --input_file INPUT_FILE
-                           The input file contain sequences (default: None)
-     --input_file_type {fasta,fastq}
-                           The type of input file (default: fasta)
-     --sequence_type {auto,dna,rna,aa}
-                           The type of sequences (default: auto)
-     --task_name TASK_NAME
-                           The title to displayed on the figure (default:
-                           MetaLogo)
-     --min_length MIN_LENGTH
-                           The minimum length of sequences to be included
-                           (default: 8)
-     --max_length MAX_LENGTH
-                           The maximum length of sequences to be included
-                           (default: 20)
-     --group_strategy {length,identifier}
-                           The strategy to separate sequences into groups
-                           (default: length)
-     --group_order {length,length_reverse,identifier,identifier_reverse}
-                           The order of groups (default: length)
-     --color_scheme {basic_dna_color,basic_rna_color,basic_aa_color}
-                           The color scheme (default: basic_dna_color)
-     --color_scheme_json COLOR_SCHEME_JSON
-                           The json file of color scheme (default: None)
-     --height_algorithm {bits,probabilities}
-                           The algorithm for character height (default: bits)
-     --align               If show alignment of adjacent sequence logo (default:
-                           False)
-     --padding_align       If padding logos to make multiple logo alignment
-                           (default: False)
-     --align_metric {dot_product,js_divergence,cosine,entropy_bhattacharyya}
-                           The metric for align score (default: dot_product)
-     --connect_threshold CONNECT_THRESHOLD
-                           The align threshold (default: 0.8)
-     --gap_score GAP_SCORE
-                           The gap score for alignment (default: -1.0)
-     --display_range_left DISPLAY_RANGE_LEFT
-                           The start position of display range (Global alignment
-                           with padding required) (default: 0)
-     --display_range_right DISPLAY_RANGE_RIGHT
-                           Then end position of display range (Global alignment
-                           with padding requirement) (default: -1)
-     --logo_margin_ratio LOGO_MARGIN_RATIO
-                           Margin ratio between the logos (default: 0.1)
-     --column_margin_ratio COLUMN_MARGIN_RATIO
-                           Margin ratio between the columns (default: 0.05)
-     --char_margin_ratio CHAR_MARGIN_RATIO
-                           Margin ratio between the chars (default: 0.05)
-
-     --hide_version_tag    If show version tag of MetaLogo (default: False)
-     --hide_left_axis      If hide left axis (default: False)
-     --hide_right_axis     If hide right axis (default: False)
-     --hide_top_axis       If hide top axis (default: False)
-     --hide_bottom_axis    If hide bottom axis (default: False)
-     --hide_x_ticks        If hide ticks of X axis (default: False)
-     --hide_y_ticks        If hide ticks of Y axis (default: False)
-     --hide_z_ticks        If hide ticks of Z axis (default: False)
-     --x_label X_LABEL     The label for X axis (default: None)
-     --y_label Y_LABEL     The label for Y axis (default: None)
-     --z_label Z_LABEL     The label for Z axis (default: None)
-     --show_group_id       If show group ids (default: False)
-     --show_grid           If show background grid (default: False)
-     --title_size TITLE_SIZE
-                           The size of figure title (default: 20)
-     --label_size LABEL_SIZE
-                           The size of figure xy labels (default: 10)
-     --tick_size TICK_SIZE
-                           The size of figure ticks (default: 10)
-     --group_id_size GROUP_ID_SIZE
-                           The size of group labels (default: 10)
-     --figure_size_x FIGURE_SIZE_X
-                           The width of figure (default: 10)
-     --figure_size_y FIGURE_SIZE_Y
-                           The height of figure (default: 10)
-     --align_color ALIGN_COLOR
-                           The color of alignment (default: blue)
-     --align_alpha ALIGN_ALPHA
-                           The transparency of alignment (default: 0.2)
-     --output_dir OUTPUT_DIR
-                           Output path of figure (default: .)
-     --output_name OUTPUT_NAME
-                           Output name of figure (default: test.png)
-     --analysis            If perform basic analysis on data (default: False)
-     -v, --version         show program's version number and exit
-
+    usage: metalogo [-h] [--config CONFIG]
+                    [--type {Horizontal,Circle,Radiation,Threed}]
+                    [--seq_file SEQ_FILE] [--seq_file_type {fasta,fastq}]
+                    [--sequence_type {auto,dna,rna,aa}] [--task_name TASK_NAME]
+                    [--min_length MIN_LENGTH] [--max_length MAX_LENGTH]
+                    [--group_strategy {auto,length,identifier}]                [--clustering_method CLUSTERING_METHOD]                            ───────
+                    [--group_resolution GROUP_RESOLUTION]
+                    [--group_limit GROUP_LIMIT]
+                    [--group_order {length,length_reverse,identifier,identifier_reverse
+    }]
+                    [--color_scheme {basic_dna_color,basic_rna_color,basic_aa_color}]
+                    [--color_scheme_json_str COLOR_SCHEME_JSON_STR]
+                    [--color_scheme_json_file COLOR_SCHEME_JSON_FILE]
+                    [--height_algorithm {bits,bits_without_correction,probabilities}]
+                    [--align] [--padding_align]
+                    [--align_metric {dot_product,js_divergence,cosine,entropy_bhattacha
+    ryya}]
+                    [--connect_threshold CONNECT_THRESHOLD]
+                    [--gap_score GAP_SCORE]
+                    [--display_range_left DISPLAY_RANGE_LEFT]
+                    [--display_range_right DISPLAY_RANGE_RIGHT] [--withtree]
+                    [--logo_margin_ratio LOGO_MARGIN_RATIO]
+                    [--column_margin_ratio COLUMN_MARGIN_RATIO]
+                    [--char_margin_ratio CHAR_MARGIN_RATIO] [--hide_version_tag]
+                    [--hide_left_axis] [--hide_right_axis] [--hide_top_axis]
+                    [--hide_bottom_axis] [--hide_x_ticks] [--hide_y_ticks]
+                    [--hide_z_ticks] [--x_label X_LABEL] [--y_label Y_LABEL]
+                    [--z_label Z_LABEL] [--show_group_id] [--show_grid]
+                    [--title_size TITLE_SIZE] [--label_size LABEL_SIZE]
+                    [--tick_size TICK_SIZE] [--group_id_size GROUP_ID_SIZE]
+                    [--figure_size_x FIGURE_SIZE_X]
+                    [--figure_size_y FIGURE_SIZE_Y] [--auto_size]
+                    [--align_color ALIGN_COLOR] [--align_alpha ALIGN_ALPHA]
+                    [--output_dir OUTPUT_DIR] [--output_name OUTPUT_NAME]
+                    [--fa_output_dir FA_OUTPUT_DIR] [--uid UID]
+                    [--logo_format {png,pdf}] [--analysis]
+                    [--clustalo_bin CLUSTALO_BIN] [--fasttree_bin FASTTREE_BIN]
+                    [--fasttreemp_bin FASTTREEMP_BIN]
+                    [--treecluster_bin TREECLUSTER_BIN] [-v]
+    optional arguments:
+      -h, --help            show this help message and exit
+      --config CONFIG       The config file contain sequences (default: None)
+      --type {Horizontal,Circle,Radiation,Threed}
+                            Choose the layout type of sequence logo (default:
+                            Horizontal)
+      --seq_file SEQ_FILE   The input file contain sequences (default: None)
+      --seq_file_type {fasta,fastq}
+                            The type of input file (default: fasta)
+      --sequence_type {auto,dna,rna,aa}
+                            The type of sequences (default: auto)
+      --task_name TASK_NAME
+                            The title to displayed on the figure (default:
+                            MetaLogo)
+      --min_length MIN_LENGTH
+                            The minimum length of sequences to be included
+                            (default: 8)
+      --max_length MAX_LENGTH
+                            The maximum length of sequences to be included
+                            (default: 20)
+      --group_strategy {auto,length,identifier}
+                            The strategy to separate sequences into groups
+                            (default: auto)
+      --clustering_method CLUSTERING_METHOD
+                            The method for tree clustering (default: max)
+      --group_resolution GROUP_RESOLUTION
+                            The resolution for sequence grouping (default: 0.5)
+      --group_limit GROUP_LIMIT
+                            The limit for group number (default: 20)
+      --group_order {length,length_reverse,identifier,identifier_reverse}
+                            The order of groups (default: length)
+      --color_scheme {basic_dna_color,basic_rna_color,basic_aa_color}
+                            The color scheme (default: basic_dna_color)
+      --color_scheme_json_str COLOR_SCHEME_JSON_STR
+                            The json string of color scheme (default: None)
+      --color_scheme_json_file COLOR_SCHEME_JSON_FILE
+                            The json file of color scheme (default: None)
+      --height_algorithm {bits,bits_without_correction,probabilities}
+                            The algorithm for character height (default: bits)
+      --align               If show alignment of adjacent sequence logo (default:
+                            False)
+      --padding_align       If padding logos to make multiple logo alignment
+                            (default: False)
+      --align_metric {dot_product,js_divergence,cosine,entropy_bhattacharyya}
+                            The metric for align score (default: dot_product)
+      --connect_threshold CONNECT_THRESHOLD
+                            The align threshold (default: 0.8)
+      --gap_score GAP_SCORE
+                            The gap score for alignment (default: -1.0)
+      --display_range_left DISPLAY_RANGE_LEFT
+                            The start position of display range (Global alignment
+                            with padding required) (default: 0)
+      --display_range_right DISPLAY_RANGE_RIGHT
+                            Then end position of display range (Global alignment
+                            with padding requirement) (default: -1)
+      --withtree            If show tree besides sequence logo (default: False)
+      --logo_margin_ratio LOGO_MARGIN_RATIO
+                            Margin ratio between the logos (default: 0.1)
+      --column_margin_ratio COLUMN_MARGIN_RATIO
+                            Margin ratio between the columns (default: 0.05)
+      --char_margin_ratio CHAR_MARGIN_RATIO
+                            Margin ratio between the chars (default: 0.05)
+      --hide_version_tag    If show version tag of MetaLogo (default: False)
+      --hide_left_axis      If hide left axis (default: False)
+      --hide_right_axis     If hide right axis (default: False)
+      --hide_top_axis       If hide top axis (default: False)
+      --hide_bottom_axis    If hide bottom axis (default: False)
+      --hide_x_ticks        If hide ticks of X axis (default: False)
+      --hide_y_ticks        If hide ticks of Y axis (default: False)
+      --hide_z_ticks        If hide ticks of Z axis (default: False)
+      --x_label X_LABEL     The label for X axis (default: None)
+      --y_label Y_LABEL     The label for Y axis (default: None)
+      --z_label Z_LABEL     The label for Z axis (default: None)
+      --show_group_id       If show group ids (default: False)
+      --show_grid           If show background grid (default: False)
+      --title_size TITLE_SIZE
+                            The size of figure title (default: 20)
+      --label_size LABEL_SIZE
+                            The size of figure xy labels (default: 10)
+      --tick_size TICK_SIZE
+                            The size of figure ticks (default: 10)
+      --group_id_size GROUP_ID_SIZE
+                            The size of group labels (default: 10)
+      --figure_size_x FIGURE_SIZE_X
+                            The width of figure (default: 20)
+      --figure_size_y FIGURE_SIZE_Y
+                            The height of figure (default: 10)
+      --auto_size           Let MetaLogo determine the size of figures (default:
+                            False)
+      --align_color ALIGN_COLOR
+                            The color of alignment (default: blue)
+      --align_alpha ALIGN_ALPHA
+                            The transparency of alignment (default: 0.2)
+      --output_dir OUTPUT_DIR
+                            Output path of figure (default: figure_output)
+      --output_name OUTPUT_NAME
+                            Output name of figure (default: test.png)
+      --fa_output_dir FA_OUTPUT_DIR
+                            Output path of fas (default: sequence_input)
+      --uid UID             Task id (default:
+                            a878a8bd-6818-4bf8-91ad-f148d67f849a)
+      --logo_format {png,pdf}
+                            The format of figures (default: png)
+      --analysis            If perform basic analysis on data (default: False)
+      --clustalo_bin CLUSTALO_BIN
+                            The path of clustalo bin (default:
+                            dependencies/clustalo)
+      --fasttree_bin FASTTREE_BIN
+                            The path of fasttree bin (default:
+                            dependencies/FastTree)
+      --fasttreemp_bin FASTTREEMP_BIN
+                            The path of fasttreeMP bin (default:
+                            dependencies/FastTreeMP)
+      --treecluster_bin TREECLUSTER_BIN
+                            The path of treecluster bin (default: TreeCluster.py)
+      -v, --version         show program's version number and exit
 
 Most of the parameters are easy to understand, there are several parameters need to be explained here.
 
@@ -171,7 +208,7 @@ This parameter specify the color scheme for sequence logo. There are four built-
 
     $ cat color.json 
     {"A": "red", "T": "blue", "G": "#5dff11", "C": "#119dff"}
-    $ metalogo --input_file examples/ectf.fa --color_scheme_json color.json --task_name 'Custom Color for MetaLogo'
+    $ metalogo --seq_file examples/ectf.fa --color_scheme_json color.json --task_name 'Custom Color for MetaLogo'
 
 
 ![custom_color](pngs/custom_color.PNG)

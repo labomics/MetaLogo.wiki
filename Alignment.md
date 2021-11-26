@@ -1,4 +1,6 @@
-# Logo Alignment
+# Logo Alignment for user-defined groups
+
+**Note: Most of the content in this page are only related to the user-defined grouping scenario.**
 
 MetaLogo could align sequence logos to highlight similar patterns between different groups. The alignment is like DNA sequence alignment, except that logo alignment compares two bit vectors (or probability vectors) from different positions of two or more logos, while sequence alignment compares two DNA bases from different sequences.
 
