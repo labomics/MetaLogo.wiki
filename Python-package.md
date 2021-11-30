@@ -292,6 +292,7 @@ After install MetaLogo as a python package, you can import MetaLogo into your sc
     from MetaLogo import logo
     sequences = [['seq1','ATACAGATACACATCACAG'],['seq2','ATACAGAGATACCAACAGAC'],['seq3','ATACAGAGTTACCCACGGAC']]
     lg = logo.LogoGroup(sequences,height_algorithm='probabilities')
+    lg.draw()
     lg.savefig('test.png')
 ```
 
