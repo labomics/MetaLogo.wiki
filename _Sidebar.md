@@ -6,4 +6,4 @@
 
 [Python package](https://github.com/labomics/MetaLogo/wiki/Python-package)
 
-[Webserver](https://github.com/labomics/MetaLogo/wiki/Web-server/)
+[Webserver](https://github.com/labomics/MetaLogo/wiki/Web-server)
