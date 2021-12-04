@@ -16,4 +16,4 @@ MetaLogo provides several beautiful and useful layouts for multiple sequence log
 
 [Python package](https://github.com/labomics/MetaLogo/wiki/Python-package)
 
-[Webserver](https://github.com/labomics/MetaLogo/wiki/Web-server/)
+[Webserver](https://github.com/labomics/MetaLogo/wiki/Web-server)
