@@ -454,4 +454,4 @@ If you want some basic analysis on your data, you could call several functions o
 
 ```
 
-Next: [Web Server](https://github.com/labomics/MetaLogo/wiki/Web-server/)
+Next: [Web Server](https://github.com/labomics/MetaLogo/wiki/Web-server)
