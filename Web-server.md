@@ -104,9 +104,9 @@ In this panel, users can specify the algorithms to make logos and logo alignment
 
 1. Height Algorithm
     
-    For Height Algorithm, user can choose *Bits* or *Probabilities*.
+    For Height Algorithm, user can choose *Bits*, *Bits without correction*, *Probabilities*.
 
-    Bits is used in most sequence logo generators, which represent the total height of the letters depicts the information content of the position. please check the details at https://en.wikipedia.org/wiki/Sequence_logo. If you choose Probabilities, the height of each letter will represent the propotion of that letter in letters of that position.
+    Bits is used in most sequence logo generators, which represent the total height of the letters depicts the information content of the position. please check the details at https://en.wikipedia.org/wiki/Sequence_logo. If you choose *Probabilities*, the height of each letter will represent the propotion of that letter in letters of that position. Note if you chooose *Bits*, a small-sample correction will be performed. If a group contain too few sequences, then the group will get a all-zero bits array. Choose *Bits without correction* or *Probabilities* to avoid this if you only have few sequences as input.
 
 2. Adjacent Alignment
 
