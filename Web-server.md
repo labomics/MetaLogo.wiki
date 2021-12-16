@@ -85,7 +85,7 @@ The figure above shows the details of the first panel. Red numbers are placed to
 
 12. examples 
     
-    By clicking the three example buttons, you can load these example dataset into the input area. Just click the submit button to peform the analysis.
+    By clicking the three example buttons, you can load these example dataset into the input area. Just click the submit button to peform the analysis. One set contains sequences of E. coli transcription factor binding sites, the second set contains sequences of CDR3s of verified antibodies detected in BCR repertoires of individuals with COVID-19, the third set contains sequences of another experiment validated BCR clonotypes from patient with COVID-19.
 
 13. Input area
     
@@ -241,7 +241,7 @@ This panel shows the sequence logos as well as a re-run module.
 
 2. Group limit
    
-   This value shows how many groups are displayed on the plot out of the total groups. Please refer to the analysis page.
+   This value shows how many groups are displayed on the plot out of the total groups. Please refer to the analysis page. Note that if a group only contain few sequences, the group could get a all-zero bits array, and MetaLogo will not show that group on the figure. If you choose probabilities or bits_without_correction as the height algorithm, this will not be a problem.
 
 3. Display range
    
